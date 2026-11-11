@@ -12,10 +12,8 @@ import type { Block } from '@wafflebase/docs';
  * place, each character inserted before the previous one) interleaves the
  * words, e.g. `Xab가c나다Y`.
  *
- * Docs paragraphs are Yorkie Tree text nodes. The right-origin fix in the
- * SDK covers `Text` (Notes) only, so the cases Tree still interleaves are
- * pinned with `it.fails`: they turn red, and need flipping to `it`, once the
- * Tree fix lands.
+ * Docs paragraphs are Yorkie Tree text nodes. The SDK places a Tree insert
+ * by its right origin too, so every case keeps both words contiguous.
  */
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -101,12 +99,12 @@ describe('YorkieDocStore concurrent typing intent', () => {
   it('keeps both words contiguous: A forward, B backward', () => {
     run('forward', 'backward');
   });
-  // Tree interleaves: X가abc나다Y.
-  it.fails('keeps both words contiguous: A backward, B forward', () => {
+  // Interleaved before the Tree right-origin rule: X가abc나다Y.
+  it('keeps both words contiguous: A backward, B forward', () => {
     run('backward', 'forward');
   });
-  // Tree interleaves: Xab가c나다Y.
-  it.fails('keeps both words contiguous: A backward, B backward', () => {
+  // Interleaved before the Tree right-origin rule: Xab가c나다Y.
+  it('keeps both words contiguous: A backward, B backward', () => {
     run('backward', 'backward');
   });
 });
