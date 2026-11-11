@@ -88,7 +88,11 @@ describe('notes undo through the mounted editor', () => {
 
     peer.update((root) => root.content.edit(0, 0, 'PEER '));
     doc.applyChangePack(peer.createChangePack());
-    expect(api.getText()).toBe(`PEER ${withTable}`);
+    // Both inserts sit at the head concurrently, so either order is a valid
+    // merge; the tie is broken by actor, not by timestamp.
+    const tableFirst = withTable.replace(/hello$/, 'PEER hello');
+    expect([`PEER ${withTable}`, tableFirst]).toContain(api.getText());
+    expect(store.getText()).toBe(api.getText());
 
     api.undo();
     expect(store.getText()).toBe('PEER hello');

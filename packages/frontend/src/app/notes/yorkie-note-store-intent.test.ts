@@ -69,10 +69,7 @@ describe('YorkieNoteStore concurrent typing intent', () => {
     ['backward', 'backward'],
   ];
   for (const [howA, howB] of cases) {
-    // Until the SDK carries the right-origin fix, typing backward on A
-    // interleaves (`X가abc나다Y`, `Xab가c나다Y`). Pinned so the fix shows up.
-    const test = howA === 'backward' ? it.fails : it;
-    test(`keeps both words contiguous: A ${howA}, B ${howB}`, () => {
+    it(`keeps both words contiguous: A ${howA}, B ${howB}`, () => {
       const [docA, docB] = twoOfflineClients('XY');
       const storeA = new YorkieNoteStore(docA);
       const storeB = new YorkieNoteStore(docB);
